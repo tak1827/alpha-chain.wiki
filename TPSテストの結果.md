@@ -1,10 +1,10 @@
 ### デフォルト値から変更した設定
 
 **genesis.json**
-denomの変更
-- app_state.crisis.constant_fee.denom: stake -> aphoton
-- app_state.gov.deposit_params.min_deposit[0].denom: stake -> aphoton
-- app_state.mint.params.mint_denom: stake -> aphoton
+
+- app_state.crisis.constant_fee.denom: stake -> aphoton (denomの変更)
+- app_state.gov.deposit_params.min_deposit[0].denom: stake -> aphoton (denomの変更)
+- app_state.mint.params.mint_denom: stake -> aphoton (denomの変更)
 - consensus_params.block.max_gas: 524288 -> 4294967296 （ガスリミットを増やす）
 - app_state.feemarket.params.no_base_fee: false -> true (base feeを徴収しない）
 - app_state.gov.voting_params.voting_period: 100800 -> 60 (投票期間を短縮)
