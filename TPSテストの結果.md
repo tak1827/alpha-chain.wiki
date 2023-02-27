@@ -11,8 +11,8 @@
 
 **app.toml**
 - grpc
-  - max-recv-msg-size: 10485760 -> 20971520
-  - max-send-msg-size: 2147483647 -> 4294967294
+  - max-recv-msg-size: 10485760 -> 20971520 (MaxRecvMsgSize defines the max message size in bytes the server can receive.)
+  - max-send-msg-size: 2147483647 -> 4294967294 (MaxSendMsgSize defines the max message size in bytes the server can send.)
 
 **client.toml**
 - node: "tcp://localhost:26657" -> "tcp://0.0.0.0:26657"
@@ -21,12 +21,12 @@
 - rpc
   - laddr: "tcp://127.0.0.1:26657" -> "tcp://0.0.0.0:26657"
 - mempool
-  - size: 5000 -> 500000
-  - max_txs_bytes: 1073741824 -> 4294967296
+  - size: 5000 -> 500000 (Maximum number of transactions in the mempool)
+  - max_txs_bytes: 1073741824 -> 4294967296 (Limit the total size of all txs in the mempool.)
 - p2p
-  - send_rate: 5120000 -> 20480000
-  - recv_rate: 5120000 -> 20480000
+  - send_rate: 5120000 -> 20480000 (Rate at which packets can be sent, in bytes/second)
+  - recv_rate: 5120000 -> 20480000 (Rate at which packets can be received, in bytes/second)
 - instrumentation
-  - prometheus: false -> true
+  - prometheus: false -> true (hen true, Prometheus metrics are served under /metrics on)
 
 
