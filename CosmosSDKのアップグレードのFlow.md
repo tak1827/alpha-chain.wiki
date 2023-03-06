@@ -59,6 +59,7 @@ cosmovisor run start --json-rpc.api eth,txpool,personal,net,debug,web3,miner --a
 1. Proposalを作る
     - ソフトウェアアップグレードを行うProposalを提出する
 ```sh
+# proposalを作る
 alphachaind tx gov submit-legacy-proposal software-upgrade cosmovisor-test \
   --title=cosmovisor-test-1 \ # upgradeのタイトル
   --description='cosmovisor test upgrade' \ # upgradeの詳細
@@ -66,7 +67,22 @@ alphachaind tx gov submit-legacy-proposal software-upgrade cosmovisor-test \
   --upgrade-info='{"binaries":{"darwin/arm64":"https://github.com/tak1827/alpha-chain/releases/download/v0.0.3/alphachaind?checksum=sha256:6023f93e5def2c076b7ddf0bedb7d0e6d466005cfcd27e1d4b38d671f9f68dc8"}}' \ # 新バージョンのバイナリダウンロード先
   --deposit=10000000aphoton \ # upgradeのdeposit
   --gas=300000 --from=valkey --keyring-backend=test --yes --home=$CHAIN_HOME --chain-id=$CHAIN_ID --trace --sequence=1
+
+# proposalを確認
+alphachaind query gov proposals
 ```
+2. Vote
+    - Proposalに投票する
+```sh
+# 投票
+alphachaind tx gov vote 1 yes --from=valkey --keyring-backend=test --yes --home=$CHAIN_HOME --chain-id=$CHAIN_ID --sequence=2
+
+# 投票の確認
+alphachaind query gov votes 1
+```
+3. アップグレード
+    - 指定のブロック高さに到達したら自動で新バージョンのバイナリがダウンロードされ、Nodeが再起動する
+
 
 ## 参考
 - [Example: SimApp Upgrade](https://docs.cosmos.network/main/tooling/cosmovisor#example-simapp-upgrade)
