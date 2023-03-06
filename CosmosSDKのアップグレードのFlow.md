@@ -82,7 +82,10 @@ alphachaind query gov votes 1
 ```
 3. アップグレード
     - 指定のブロック高さに到達したら自動で新バージョンのバイナリがダウンロードされ、Nodeが再起動する
-
+```sh
+# 投票結果の確認
+alphachaind query gov tally 1
+```
 
 ## 参考
 - [Example: SimApp Upgrade](https://docs.cosmos.network/main/tooling/cosmovisor#example-simapp-upgrade)
