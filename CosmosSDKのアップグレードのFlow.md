@@ -6,8 +6,8 @@ CosmosSDKのNodenのバージョンをアップグレードするFlowについ�
 事前準備として[cosmovisor](https://docs.cosmos.network/main/tooling/cosmovisor)をinstallします
 ```sh
 # Githubからクローンします
-git clone https://github.com/provenance-io/cosmovisor
-cd cosmovisor
+git clone git@github.com:cosmos/cosmos-sdk.git
+cd cosmos-sdk
 
 # v0.46.7を使います
 # これ以前のバージョンだと`init`コマンドが使えないので注意が必要です
