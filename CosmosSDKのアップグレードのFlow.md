@@ -7,7 +7,7 @@ CosmosSDKのNodenのバージョンをアップグレードするFlowについ�
 ```sh
 # Githubからクローンします
 git clone git@github.com:cosmos/cosmos-sdk.git
-cd cosmos-sdk
+cd cosmos-sdk/cosmovisor
 
 # v0.46.7を使います
 # これ以前のバージョンだと`init`コマンドが使えないので注意が必要です
