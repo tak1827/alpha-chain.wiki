@@ -15,6 +15,9 @@ git checkout v0.46.7
 
 # buildします
 make cosmovisor
+
+# 実行パスにコピー
+cp cosmovisor/cosmovisor ~/go/bin/cosmovisor
 ```
 
 ## 1. 新バージョンの用意
